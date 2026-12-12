@@ -39,7 +39,7 @@ svg{width:min(82vw,400px);max-height:64dvh;display:block;filter:drop-shadow(0 26
 #tabs button{flex:1;background:none;border:0;color:#5d8aa4;font-size:12px;letter-spacing:.24em;padding:12px 0 10px;font-weight:600;font-family:inherit;border-radius:12px;position:relative;transition:color .25s}
 #tabs button.on{color:#f3d692;text-shadow:0 0 12px rgba(255,200,90,.45)}
 #tabs button.on::after{content:'';position:absolute;left:26%;right:26%;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd98a,transparent);box-shadow:0 0 10px rgba(255,200,90,.6)}
-.brow{display:flex;gap:12px;margin-top:4px}
+.brow{display:flex;gap:12px;position:absolute;left:0;right:0;bottom:46px;justify-content:center}
 .brow button{background:linear-gradient(180deg,rgba(46,84,104,.85),rgba(18,40,56,.85));border:1px solid rgba(160,220,250,.35);color:#d6f0fb;border-radius:22px;padding:10px 22px;font-size:12px;letter-spacing:.16em;font-weight:600;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
 .brow button.act{background:linear-gradient(180deg,#1d7d95,#12556a);border-color:#8fe9ff;color:#f2ffff;box-shadow:0 0 20px rgba(90,220,255,.4),inset 0 1px 0 rgba(255,255,255,.25)}
 .hide{display:none!important}
@@ -226,23 +226,43 @@ svg{width:min(82vw,400px);max-height:64dvh;display:block;filter:drop-shadow(0 26
       <circle cx="70" cy="230" r="4.5"/><circle cx="104" cy="134" r="4.5"/>
      </g>
      <g>
-      <ellipse cx="200" cy="236" rx="46" ry="56" fill="url(#rimLight2)" opacity=".92"/>
-      <ellipse cx="200" cy="238" rx="40" ry="49" fill="#f3d492"/>
-      <ellipse cx="188" cy="240" rx="12" ry="20" fill="#fff" opacity=".18"/>
-      <path d="M158 208 q-20 -26 0 -48 M172 194 q-12 -32 12 -46 M192 186 q0 -32 22 -38 M212 192 q10 -28 32 -22 M228 206 q22 -16 32 6 M244 224 q26 -4 30 20" fill="none" stroke="url(#snake)" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#1d5a2e">
-       <path d="M156 160 l-8 -10 14 2 Z"/><path d="M184 148 l-6 -12 12 6 Z"/><path d="M214 148 l2 -12 8 10 Z"/>
-       <path d="M244 170 l10 -8 0 12 Z"/><path d="M260 212 l12 -2 -6 12 Z"/><path d="M274 244 l10 6 -12 6 Z"/>
+      <ellipse cx="200" cy="234" rx="46" ry="56" fill="url(#rimLight2)" opacity=".92"/>
+      <ellipse cx="200" cy="236" rx="40" ry="49" fill="#e8cf94"/>
+      <path d="M160 236 Q160 186 200 186 Q240 186 240 236 Q240 284 200 286 Q160 284 160 236 Z" fill="none" stroke="#7c4c14" stroke-width="2" opacity=".5"/>
+      <path d="M162 214 Q186 196 198 206 M238 214 Q214 196 202 206" fill="none" stroke="#6e4210" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="200" cy="212" rx="26" ry="9" fill="#c9a25c" opacity=".65"/>
+      <path d="M172 224 q12 -9 24 -2 M204 222 q12 -7 24 2" fill="none" stroke="#3d2406" stroke-width="3.6" stroke-linecap="round"/>
+      <circle class="eye" cx="184" cy="228" r="7" fill="#ffd23f" filter="url(#cy2)"/>
+      <circle class="eye" cx="216" cy="228" r="7" fill="#ffd23f" filter="url(#cy2)"/>
+      <ellipse cx="184" cy="228" rx="2.4" ry="4.6" fill="#1a0e00"/>
+      <ellipse cx="216" cy="228" rx="2.4" ry="4.6" fill="#1a0e00"/>
+      <path d="M178 244 L196 252 L214 244 L208 262 Q200 268 192 262 Z" fill="#3d2406"/>
+      <path d="M182 247 l4 7 4 -4 M218 247 l-4 7 -4 -4" fill="#f6efe2"/>
+      <path d="M192 262 q8 5 16 0" fill="none" stroke="#7c4c14" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="none" stroke="url(#snake)" stroke-width="6" stroke-linecap="round">
+       <path d="M164 218 Q136 206 134 178 Q133 158 148 150"/>
+       <path d="M176 200 Q160 172 168 146 Q174 128 190 126"/>
+       <path d="M196 192 Q192 162 202 142 Q210 126 226 128"/>
+       <path d="M218 200 Q236 174 252 172 Q268 170 274 184"/>
+       <path d="M232 216 Q258 208 272 222 Q282 232 278 246"/>
+       <path d="M238 240 Q264 244 272 262 Q277 274 268 284"/>
+       <path d="M228 268 Q246 282 244 300"/>
+       <path d="M196 286 Q194 304 204 316"/>
+       <path d="M172 272 Q158 288 162 304"/>
+       <path d="M158 246 Q136 250 130 266"/>
       </g>
-      <circle class="eye" cx="184" cy="230" r="7.5" fill="#ffd23f" filter="url(#cy2)"/>
-      <circle class="eye" cx="216" cy="230" r="7.5" fill="#ffd23f" filter="url(#cy2)"/>
-      <circle cx="184" cy="230" r="3" fill="#201400"/>
-      <circle cx="216" cy="230" r="3" fill="#201400"/>
-      <path d="M178 206 q6 -5 12 0 M210 206 q6 -5 12 0" stroke="#5a3608" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M186 262 q14 12 28 0" fill="none" stroke="#7c4c14" stroke-width="4" stroke-linecap="round"/>
-      <path d="M192 265 q8 7 16 0" fill="none" stroke="#3d2406" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M170 254 q-6 10 2 16 M230 254 q6 10 -2 16" fill="none" stroke="#5a3608" stroke-width="3" stroke-linecap="round"/>
-     </g>
+      <g fill="#1d5a2e" stroke="#123a1e" stroke-width="1">
+       <path d="M148 150 l-12 -6 4 14 Z"/><path d="M190 126 l-10 -8 14 2 Z"/><path d="M226 128 l4 -13 6 13 Z"/>
+       <path d="M274 184 l12 -5 -6 14 Z"/><path d="M278 246 l11 8 -14 3 Z"/><path d="M268 284 l8 10 -14 -2 Z"/>
+       <path d="M244 300 l2 13 -10 -9 Z"/><path d="M204 316 l-2 13 10 -9 Z"/><path d="M162 304 l-6 12 12 -4 Z"/>
+       <path d="M130 266 l-12 2 10 9 Z"/>
+      </g>
+      <g fill="#ffd23f" opacity=".9">
+       <circle cx="146" cy="147" r="1.6"/><circle cx="188" cy="123" r="1.6"/><circle cx="230" cy="126" r="1.6"/>
+       <circle cx="276" cy="182" r="1.6"/><circle cx="280" cy="249" r="1.6"/><circle cx="270" cy="287" r="1.6"/>
+       <circle cx="246" cy="303" r="1.6"/><circle cx="206" cy="319" r="1.6"/><circle cx="164" cy="307" r="1.6"/>
+       <circle cx="132" cy="269" r="1.6"/>
+      </g>
     </g>
    </svg>
   </div>
