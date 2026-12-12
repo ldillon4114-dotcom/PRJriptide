@@ -51,8 +51,12 @@ svg{width:min(82vw,400px);max-height:64dvh;display:block;filter:drop-shadow(0 26
 #swG{opacity:0;transform:scale(.55) translateY(70px)}
 .as-sword #penG{opacity:0;transform:scale(.5) translateY(80px)}
 .as-sword #swG{opacity:1;transform:scale(1) translateY(0)}
-#bladeGlow{opacity:0;transition:opacity .5s}
-.glow #bladeGlow{opacity:.8;animation:gp 2.2s ease-in-out infinite}
+.bladeGlow{opacity:0;transition:opacity .5s}
+.glow .bladeGlow{opacity:.8;animation:gp 2.2s ease-in-out infinite}
+#swV1,#swV2{transition:opacity .28s ease}
+#swV2{opacity:0}
+#sec-rip.sword-v2 #swV1{opacity:0}
+#sec-rip.sword-v2 #swV2{opacity:1}
 @keyframes gp{50%{opacity:.4}}
 #swG.swing{animation:swing .62s cubic-bezier(.4,0,.4,1)}
 @keyframes swing{0%{transform:rotate(0)}32%{transform:rotate(-30deg)}62%{transform:rotate(24deg)}100%{transform:rotate(0)}}
@@ -124,6 +128,14 @@ svg{width:min(82vw,400px);max-height:64dvh;display:block;filter:drop-shadow(0 26
      <radialGradient id="aegFace" cx=".5" cy=".36" r=".85">
       <stop offset="0" stop-color="#3d5e63"/><stop offset=".55" stop-color="#22414c"/><stop offset="1" stop-color="#0e242e"/>
      </radialGradient>
+     <linearGradient id="brzM" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6423"/><stop offset=".3" stop-color="#b8913f"/>
+      <stop offset=".5" stop-color="#caa256"/><stop offset=".7" stop-color="#a97f34"/><stop offset="1" stop-color="#6e4a12"/>
+     </linearGradient>
+     <linearGradient id="mwrap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#23282d"/><stop offset=".35" stop-color="#7d8b93"/>
+      <stop offset=".5" stop-color="#c2ced4"/><stop offset=".68" stop-color="#6b7a82"/><stop offset="1" stop-color="#1d2226"/>
+     </linearGradient>
      <filter id="cy" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="7" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -144,28 +156,51 @@ svg{width:min(82vw,400px);max-height:64dvh;display:block;filter:drop-shadow(0 26
      <path d="M196 348 q4 8 8 0 l-4 14 Z" fill="#d8d2c4"/>
     </g>
     <g id="swG" filter="url(#soft)">
-     <path id="bladeGlow" d="M200 20 C 186 58 166 112 162 176 C 160 218 176 248 192 258 L 208 258 C 224 248 240 218 238 176 C 234 112 214 58 200 20 Z" fill="#9df3ff" filter="url(#cy)"/>
-     <path d="M200 20 C 186 58 166 112 162 176 C 160 218 176 248 192 258 L 208 258 C 224 248 240 218 238 176 C 234 112 214 58 200 20 Z" fill="url(#brzH)" stroke="#4a2c08" stroke-width="1.6"/>
-     <path d="M200 20 C 192 56 178 110 175 176 C 174 214 186 244 196 254 L 200 254 Z" fill="#fff" opacity=".14"/>
-     <path d="M200 30 C 194 70 190 140 190 236 L 210 236 C 210 140 206 70 200 30 Z" fill="#6e4210" opacity=".55"/>
-     <path d="M199 34 L 201 34 L 200 40 Z" fill="#fff2cf"/>
-     <path d="M148 268 Q 200 236 252 268 Q 246 284 232 280 Q 200 262 168 280 Q 154 284 148 268 Z" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.6"/>
-     <path d="M148 268 q10 -6 16 2 M252 268 q-10 -6 -16 2" stroke="#ffe9b0" stroke-width="2" fill="none" opacity=".7"/>
-     <circle cx="146" cy="272" r="9" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.4"/>
-     <circle cx="254" cy="272" r="9" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.4"/>
-     <rect x="186" y="282" width="28" height="72" rx="13" fill="url(#leather)" stroke="#170d05" stroke-width="1.6"/>
-     <path d="M186 296 L 214 302 M186 312 L 214 318 M186 328 L 214 334 M186 344 L 214 350" stroke="#7a5230" stroke-width="2.4" opacity=".8"/>
-     <path d="M188 296 L 212 302 M188 312 L 212 318 M188 328 L 212 334 M188 344 L 212 350" stroke="#120a04" stroke-width="1" opacity=".7"/>
-     <rect x="184" y="278" width="32" height="10" rx="5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.3"/>
-     <circle cx="200" cy="366" r="15" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.6"/>
-     <circle cx="200" cy="366" r="9" fill="url(#brzV)" stroke="#ffe9b0" stroke-width="1.2" opacity=".85"/>
-     <circle cx="200" cy="366" r="5.5" fill="url(#gem)" stroke="#0c4a3e" stroke-width="1.2"/>
-     <circle cx="198" cy="364" r="1.6" fill="#fff" opacity=".9"/>
+     <g id="swV1">
+      <path class="bladeGlow" d="M200 6 L209 26 L213 234 Q213 252 203 259 L197 259 Q187 252 187 234 L191 26 Z" fill="#ffdf6e" filter="url(#cy)"/>
+      <path d="M200 6 L207 26 L210 234 Q210 250 202 257 L198 257 Q190 250 190 234 L193 26 Z" fill="url(#brzH)" stroke="#4a2c08" stroke-width="1.6"/>
+      <path d="M200 10 L196 28 L193 232 L196 250 L200 254 Z" fill="#fff" opacity=".13"/>
+      <path d="M200 32 L200 250" stroke="#5a3608" stroke-width="2.6" opacity=".55"/>
+      <path d="M195 58 L205 63 M195 68 L205 73 M195 78 L205 83" stroke="#ffe9b0" stroke-width="1.3" opacity=".55"/>
+      <path d="M142 258 L258 258 Q266 258 264 268 L256 274 Q200 262 144 274 L136 268 Q134 258 142 258 Z" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.6"/>
+      <path d="M144 260 L256 260" stroke="#ffe9b0" stroke-width="1.6" opacity=".65"/>
+      <path d="M152 262 L152 271 M164 262 L164 271 M176 262 L176 271 M188 262 L188 271 M200 262 L200 271 M212 262 L212 271 M224 262 L224 271 M236 262 L236 271 M248 262 L248 271" stroke="#5a3608" stroke-width="1.5" opacity=".6"/>
+      <path d="M200 260 L214 277 L186 277 Z" fill="#8a5a1c" stroke="#4a2c08" stroke-width="1.2"/>
+      <path d="M200 262 L200 275" stroke="#ffe9b0" stroke-width="1.2" opacity=".5"/>
+      <circle cx="138" cy="266" r="7" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.4"/>
+      <circle cx="262" cy="266" r="7" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.4"/>
+      <rect x="187" y="278" width="26" height="86" rx="12" fill="url(#mwrap)" stroke="#14181c" stroke-width="1.6"/>
+      <path d="M187 290 L213 284 M187 306 L213 300 M187 322 L213 316 M187 338 L213 332 M187 354 L213 348" stroke="#d8d2c4" stroke-width="2.2" opacity=".55"/>
+      <path d="M187 292 L213 286 M187 308 L213 302 M187 324 L213 318 M187 340 L213 334 M187 356 L213 350" stroke="#14181c" stroke-width="1" opacity=".6"/>
+      <circle cx="200" cy="374" r="16" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.6"/>
+      <circle cx="200" cy="374" r="11" fill="none" stroke="#ffe9b0" stroke-width="1.3" opacity=".8"/>
+      <circle cx="200" cy="374" r="6" fill="url(#gem)" stroke="#0c4a3e" stroke-width="1.2"/>
+      <circle cx="198" cy="372" r="1.6" fill="#fff" opacity=".9"/>
+     </g>
+     <g id="swV2">
+      <path class="bladeGlow" d="M200 8 C 193 46 188 98 187 152 C 186 208 192 242 200 260 C 208 242 214 208 213 152 C 212 98 207 46 200 8 Z" fill="#ffdf6e" filter="url(#cy)"/>
+      <path d="M200 8 C 194 44 190 96 189 150 C 188 205 193 240 200 258 C 207 240 212 205 211 150 C 210 96 206 44 200 8 Z" fill="url(#brzM)" stroke="#5a3a10" stroke-width="1.6"/>
+      <path d="M200 12 C 196 46 193 96 192 150 C 191 200 195 234 200 252 Z" fill="#fff" opacity=".08"/>
+      <path d="M200 30 L200 250" stroke="#6e4a12" stroke-width="2" opacity=".45"/>
+      <rect x="166" y="256" width="68" height="13" rx="6" fill="url(#brzM)" stroke="#5a3a10" stroke-width="1.4"/>
+      <path d="M170 258 L230 258" stroke="#e0c37a" stroke-width="1.2" opacity=".55"/>
+      <rect x="189" y="269" width="22" height="96" rx="10" fill="#2c1c10" stroke="#170d05" stroke-width="1.5"/>
+      <rect x="185" y="276" width="30" height="9" rx="4.5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.2"/>
+      <rect x="185" y="295" width="30" height="9" rx="4.5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.2"/>
+      <rect x="185" y="314" width="30" height="9" rx="4.5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.2"/>
+      <rect x="185" y="333" width="30" height="9" rx="4.5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.2"/>
+      <rect x="185" y="352" width="30" height="9" rx="4.5" fill="url(#brzV)" stroke="#4a2c08" stroke-width="1.2"/>
+      <circle cx="200" cy="380" r="13" fill="url(#brzM)" stroke="#5a3a10" stroke-width="1.5"/>
+      <circle cx="200" cy="380" r="8" fill="none" stroke="#e8d9a8" stroke-width="1.2" opacity=".6"/>
+      <circle cx="200" cy="380" r="3.5" fill="#e8d9a8" opacity=".8"/>
+     </g>
     </g>
    </svg>
    <div id="flash"></div>
   </div>
   <div class="brow" id="ripBtns">
+   <button id="bV1" class="hide act">VERSION 1</button>
+   <button id="bV2" class="hide">VERSION 2</button>
    <button id="bGlow" class="hide">GLOW</button>
    <button id="bSheathe" class="hide">SHEATHE</button>
   </div>
@@ -325,7 +360,7 @@ function play(n,vol,rate,loop){
 }
 function stopLoop(n){var L=loops[n];if(L){try{L.g.gain.setTargetAtTime(0,AC.currentTime,.04);L.s.stop(AC.currentTime+.25)}catch(e){}delete loops[n]}}
 function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
-var cur='rip',sword=false,glow=false,aegOpen=false,sprOpen=false;
+var cur='rip',sword=false,glow=false,aegOpen=false,sprOpen=false,v=1;
 function select(s){
  cur=s;
  ['rip','aeg','spr'].forEach(function(k){
@@ -356,6 +391,7 @@ function doTransform(){
   var f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
   $('#sec-rip').classList.add('as-sword');
   $('#bGlow').classList.remove('hide');$('#bSheathe').classList.remove('hide');
+  $('#bV1').classList.remove('hide');$('#bV2').classList.remove('hide');
   hint();
  },150);
 }
@@ -364,6 +400,7 @@ function doSheathe(){
  $('#sec-rip').classList.remove('as-sword','glow');
  $('#bGlow').classList.remove('act');$('#bGlow').textContent='GLOW';
  $('#bGlow').classList.add('hide');$('#bSheathe').classList.add('hide');
+ $('#bV1').classList.add('hide');$('#bV2').classList.add('hide');
  play('transform_back',.9);
  setTimeout(function(){play('pen_click',.8)},420);
  hint();
@@ -382,6 +419,8 @@ $('#bGlow').addEventListener('click',function(){
  if(glow){play('waterswirl',.9);buzz(30)}else{buzz(10)}
 });
 $('#bSheathe').addEventListener('click',doSheathe);
+$('#bV1').addEventListener('click',function(){ if(v!==1){v=1;$('#sec-rip').classList.remove('sword-v2');this.classList.add('act');$('#bV2').classList.remove('act');play('pen_click',.8);buzz(15)} });
+$('#bV2').addEventListener('click',function(){ if(v!==2){v=2;$('#sec-rip').classList.add('sword-v2');this.classList.add('act');$('#bV1').classList.remove('act');play('pen_click',.8);buzz(15)} });
 /* aegis */
 $('#aegSvg').addEventListener('click',function(){
  aegOpen=!aegOpen;buzz(aegOpen?35:20);
