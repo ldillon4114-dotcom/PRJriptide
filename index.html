@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04121f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Riptide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#04121f;color:#cfe9f7;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column;height:100dvh}
+header{text-align:center;padding:calc(env(safe-area-inset-top) + 14px) 0 4px}
+header h1{font-size:22px;letter-spacing:.35em;color:#ffd98a;font-weight:600;text-shadow:0 0 14px rgba(255,200,90,.35)}
+header p{font-size:11px;letter-spacing:.28em;color:#5d8fa8;margin-top:2px;text-transform:uppercase}
+#stage{flex:1;position:relative}
+section{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+section.on{display:flex}
+.scene{position:relative;display:flex;align-items:center;justify-content:center;flex:1;width:100%}
+svg{width:min(80vw,380px);max-height:62dvh;display:block}
+#hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:#7fb3cc;letter-spacing:.06em;padding:0 30px}
+#tabs{display:flex;background:rgba(10,30,44,.85);backdrop-filter:blur(8px);border-top:1px solid rgba(120,200,230,.15);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;background:none;border:0;color:#4d7d95;font-size:12px;letter-spacing:.22em;padding:16px 0 14px;font-weight:600}
+#tabs button.on{color:#ffd98a;text-shadow:0 0 10px rgba(255,200,90,.4)}
+.brow{display:flex;gap:12px;margin-top:2px}
+.brow button{background:rgba(20,50,70,.7);border:1px solid rgba(140,220,240,.3);color:#bfe9f5;border-radius:20px;padding:9px 20px;font-size:12px;letter-spacing:.14em;font-weight:600}
+.brow button.act{background:#1a5f74;border-color:#7fe7ff;color:#eaffff;box-shadow:0 0 14px rgba(90,220,255,.35)}
+.hide{display:none!important}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(200,245,255,.95),rgba(120,220,255,0) 62%)}
+#flash.go{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+/* riptide transforms */
+#penG,#swG{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .32s ease;transform-origin:200px 210px}
+#swG{opacity:0;transform:scale(.55) translateY(70px)}
+.as-sword #penG{opacity:0;transform:scale(.5) translateY(80px)}
+.as-sword #swG{opacity:1;transform:scale(1) translateY(0)}
+#bladeGlow{opacity:0;transition:opacity .5s}
+.glow #bladeGlow{opacity:.75;animation:gp 2.2s ease-in-out infinite}
+@keyframes gp{50%{opacity:.35}}
+#swG.swing{animation:swing .62s cubic-bezier(.4,0,.4,1)}
+@keyframes swing{0%{transform:rotate(0)}32%{transform:rotate(-30deg)}62%{transform:rotate(24deg)}100%{transform:rotate(0)}}
+/* shield */
+#shOpen,#shClosed{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .35s ease;transform-origin:200px 210px}
+#shOpen{opacity:0;transform:scale(.12) rotate(-40deg)}
+.aeg-open #shOpen{opacity:1;transform:scale(1) rotate(0)}
+.aeg-open #shClosed{opacity:0;transform:scale(.2)}
+#shOpen .rings{animation:spin 26s linear infinite;transform-origin:200px 210px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.aeg-open .eye{animation:eg 3s ease-in-out infinite}
+@keyframes eg{50%{opacity:.45}}
+/* spear */
+#spClosed,#spOpen{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s ease;transform-origin:200px 210px}
+#spOpen{opacity:0;transform:scale(.4)}
+.spr-open #spOpen{opacity:1;transform:scale(1)}
+.spr-open #spClosed{opacity:0;transform:scale(.3)}
+#spOpen .seg{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+#spOpen{transform-origin:200px 210px}
+.spr-open #s1{transition-delay:.05s}.spr-open #s2{transition-delay:.14s}.spr-open #s3{transition-delay:.23s}
+.arc{opacity:0}
+.spr-open .arc{animation:flick 1.1s steps(1) infinite}
+.spr-open .arc.a2{animation-delay:.35s}
+.spr-open .arc.a3{animation-delay:.7s}
+@keyframes flick{0%,100%{opacity:0}12%{opacity:.95}22%{opacity:.1}30%{opacity:.85}45%{opacity:0}60%{opacity:.7}68%{opacity:.05}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">RIPTIDE</h1><p id="sub">percy's arsenal</p></header>
+<main id="stage">
+ <section id="sec-rip" class="on">
+  <div class="scene">
+   <svg id="ripSvg" viewBox="0 0 400 420">
+    <defs>
+     <linearGradient id="brz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5cd77"/><stop offset=".45" stop-color="#c98a3a"/><stop offset="1" stop-color="#7a4a16"/>
+     </linearGradient>
+     <linearGradient id="brzB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5a1c"/><stop offset=".38" stop-color="#ffe4a8"/><stop offset=".62" stop-color="#c98a3a"/><stop offset="1" stop-color="#6e3f10"/>
+     </linearGradient>
+     <filter id="cy" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+     </filter>
+     <radialGradient id="pg" cx=".5" cy=".4" r=".6">
+      <stop offset="0" stop-color="#1a5f74"/><stop offset="1" stop-color="#0c2e3c"/>
+     </radialGradient>
+    </defs>
+    <g id="penG">
+     <rect x="182" y="72" width="36" height="118" rx="17" fill="url(#brz)" stroke="#5a3208" stroke-width="1.5"/>
+     <rect x="196" y="76" width="7" height="110" rx="3" fill="#fff" opacity=".3"/>
+     <rect x="207" y="86" width="5" height="66" rx="2.5" fill="#5a3a12"/>
+     <rect x="184" y="192" width="32" height="118" rx="10" fill="url(#pg)" stroke="#123040" stroke-width="1.5"/>
+     <rect x="184" y="248" width="32" height="11" fill="url(#brz)"/>
+     <polygon points="188,310 212,310 200,344" fill="#3a2a12"/>
+    </g>
+    <g id="swG">
+     <path id="bladeGlow" d="M200 28 C 182 70 180 150 190 220 L 210 220 C 220 150 218 70 200 28 Z" fill="#8ef0ff" filter="url(#cy)"/>
+     <path d="M200 30 C 183 70 181 150 191 218 L 209 218 C 219 150 217 70 200 30 Z" fill="url(#brzB)" stroke="#5a3208" stroke-width="1.5"/>
+     <path d="M200 44 L200 212" stroke="#8a5a1c" stroke-width="3" opacity=".65"/>
+     <path d="M166 220 Q 200 202 234 220 L 226 236 Q 200 222 174 236 Z" fill="url(#brz)" stroke="#5a3208" stroke-width="1.5"/>
+     <circle cx="164" cy="230" r="10" fill="url(#brz)" stroke="#5a3208"/>
+     <circle cx="236" cy="230" r="10" fill="url(#brz)" stroke="#5a3208"/>
+     <rect x="190" y="236" width="20" height="64" rx="9" fill="#1d4a55" stroke="#0d2a30" stroke-width="1.5"/>
+     <path d="M190 250 h20 M190 262 h20 M190 274 h20" stroke="#0d2a30" stroke-width="3"/>
+     <circle cx="200" cy="310" r="12" fill="url(#brz)" stroke="#5a3208" stroke-width="1.5"/>
+    </g>
+   </svg>
+   <div id="flash"></div>
+  </div>
+  <div class="brow" id="ripBtns">
+   <button id="bGlow" class="hide">GLOW</button>
+   <button id="bSheathe" class="hide">SHEATHE</button>
+  </div>
+ </section>
+ <section id="sec-aeg">
+  <div class="scene">
+   <svg id="aegSvg" viewBox="0 0 400 420">
+    <g id="shClosed">
+     <ellipse cx="200" cy="210" rx="46" ry="54" fill="url(#brz)" stroke="#5a3208" stroke-width="3"/>
+     <ellipse cx="200" cy="210" rx="28" ry="36" fill="#7a4a16"/>
+     <ellipse cx="200" cy="210" rx="28" ry="36" fill="none" stroke="#f5cd77" stroke-width="2" opacity=".5"/>
+     <circle cx="200" cy="180" r="4" fill="#f5cd77"/><circle cx="200" cy="240" r="4" fill="#f5cd77"/>
+    </g>
+    <g id="shOpen">
+     <circle cx="200" cy="210" r="122" fill="url(#brz)" stroke="#5a3208" stroke-width="4"/>
+     <circle cx="200" cy="210" r="122" fill="none" stroke="#ffe4a8" stroke-width="1.5" opacity=".55"/>
+     <g class="rings">
+      <circle cx="200" cy="210" r="106" fill="none" stroke="#8a5a1c" stroke-width="3" stroke-dasharray="10 7"/>
+      <circle cx="200" cy="210" r="92" fill="none" stroke="#5a3208" stroke-width="2"/>
+     </g>
+     <circle cx="200" cy="210" r="74" fill="#1a5f74"/>
+     <g>
+      <ellipse cx="200" cy="212" rx="40" ry="48" fill="#e8c98f"/>
+      <path d="M164 196 q-18 -26 2 -46 M178 186 q-10 -30 14 -42 M196 182 q0 -30 22 -34 M216 188 q10 -26 30 -20 M228 200 q20 -14 30 4" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+      <circle class="eye" cx="184" cy="208" r="6" fill="#ffd23f" filter="url(#cy)"/>
+      <circle class="eye" cx="216" cy="208" r="6" fill="#ffd23f" filter="url(#cy)"/>
+      <path d="M186 236 q14 10 28 0" fill="none" stroke="#5a3208" stroke-width="3.5" stroke-linecap="round"/>
+     </g>
+     <g fill="#f5cd77">
+      <circle cx="200" cy="92" r="5"/><circle cx="286" cy="152" r="5"/><circle cx="286" cy="268" r="5"/><circle cx="200" cy="328" r="5"/><circle cx="114" cy="268" r="5"/><circle cx="114" cy="152" r="5"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+ </section>
+ <section id="sec-spr">
+  <div class="scene">
+   <svg id="sprSvg" viewBox="0 0 400 420">
+    <g id="spClosed">
+     <rect x="192" y="182" width="16" height="86" rx="8" fill="#274b3f" stroke="#123040" stroke-width="1.5"/>
+     <polygon points="194,182 206,182 200,150" fill="url(#brz)" stroke="#5a3208"/>
+    </g>
+    <g id="spOpen">
+     <polygon points="192,92 208,92 200,52" fill="url(#brzB)" stroke="#5a3208"/>
+     <g id="s1" class="seg"><rect x="193" y="96" width="14" height="66" rx="6" fill="#2b5a6e"/></g>
+     <g id="s2" class="seg"><rect x="193" y="172" width="14" height="66" rx="6" fill="#2b5a6e"/></g>
+     <g id="s3" class="seg"><rect x="192" y="248" width="16" height="112" rx="7" fill="#274b3f"/><rect x="189" y="346" width="22" height="10" rx="4" fill="url(#brz)"/></g>
+     <polyline class="arc" points="200,96 192,116 206,132 194,150 202,162" fill="none" stroke="#8ef0ff" stroke-width="3" filter="url(#cy)"/>
+     <polyline class="arc a2" points="200,172 208,190 194,206 206,222 198,238" fill="none" stroke="#8ef0ff" stroke-width="3" filter="url(#cy)"/>
+     <polyline class="arc a3" points="200,248 192,272 206,296 194,318 202,340" fill="none" stroke="#8ef0ff" stroke-width="3" filter="url(#cy)"/>
+     <path id="tipGlow" d="M188 92 h24 l-12 -44 Z" fill="#8ef0ff" filter="url(#cy)" opacity="0"/>
+    </g>
+   </svg>
+  </div>
+ </section>
+ <p id="hint">tap the pen</p>
+</main>
+<nav id="tabs">
+ <button data-s="rip" id="tab-rip" class="on">RIPTIDE</button>
+ <button data-s="aeg" id="tab-aeg">AEGIS</button>
+ <button data-s="spr" id="tab-spr">SPEAR</button>
+</nav>
+<script>
+var $=function(s){return document.querySelector(s)};
+var AC=null,BUF={},loops={};
+var NAMES=['pen_click','transform_out','transform_back','swoosh1','swoosh2','swoosh3','waterswirl','shield_open','shield_close','spear_out','spear_in','spark_loop'];
+function initAudio(){
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+ if(AC.state==='suspended')AC.resume();
+ if(!Object.keys(BUF).length){NAMES.forEach(function(n){fetch('sfx/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){AC.decodeAudioData(b).then(function(d){BUF[n]=d}).catch(function(){})}).catch(function(){})})}
+}
+document.addEventListener('pointerdown',initAudio,false);
+function play(n,vol,rate,loop){
+ if(!AC||!BUF[n])return null;
+ try{
+  var s=AC.createBufferSource();s.buffer=BUF[n];s.playbackRate.value=rate||1;
+  var g=AC.createGain();g.gain.value=(vol==null?1:vol);
+  s.connect(g);g.connect(AC.destination);
+  if(loop){loops[n]={s:s,g:g};s.loop=true}
+  s.start();return s;
+ }catch(e){return null}
+}
+function stopLoop(n){var L=loops[n];if(L){try{L.g.gain.setTargetAtTime(0,AC.currentTime,.04);L.s.stop(AC.currentTime+.25)}catch(e){}delete loops[n]}}
+function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+var cur='rip',sword=false,glow=false,aegOpen=false,sprOpen=false;
+function select(s){
+ cur=s;
+ ['rip','aeg','spr'].forEach(function(k){
+  $('#sec-'+k).classList.toggle('on',k===s);
+  $('#tab-'+k).classList.toggle('on',k===s);
+ });
+ hint();
+}
+function hint(){
+ var h='';
+ if(cur==='rip')h=sword?'tap the sword to swing':'tap the pen to uncap it';
+ else if(cur==='aeg')h=aegOpen?'tap to close the shield':'tap to open the aegis';
+ else h=sprOpen?'tap to collapse the spear':'tap to extend the spear';
+ $('#hint').textContent=h;
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.s)})});
+/* riptide */
+function doTransform(){
+ sword=true;buzz(25);
+ play('pen_click',.9);
+ setTimeout(function(){
+  play('transform_out',.95);
+  var f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  $('#sec-rip').classList.add('as-sword');
+  $('#bGlow').classList.remove('hide');$('#bSheathe').classList.remove('hide');
+  hint();
+ },150);
+}
+function doSheathe(){
+ sword=false;glow=false;buzz(20);
+ $('#sec-rip').classList.remove('as-sword','glow');
+ $('#bGlow').classList.remove('act');$('#bGlow').textContent='GLOW';
+ $('#bGlow').classList.add('hide');$('#bSheathe').classList.add('hide');
+ play('transform_back',.9);
+ setTimeout(function(){play('pen_click',.8)},420);
+ hint();
+}
+$('#ripSvg').addEventListener('click',function(){
+ if(!sword){doTransform();return}
+ var g=$('#swG');g.classList.remove('swing');void g.getBoundingClientRect();g.classList.add('swing');
+ play('swoosh'+(1+Math.floor(Math.random()*3)),.95,.9+Math.random()*.25);
+ buzz(18);
+});
+$('#bGlow').addEventListener('click',function(){
+ glow=!glow;
+ $('#sec-rip').classList.toggle('glow',glow);
+ this.classList.toggle('act',glow);
+ this.textContent=glow?'GLOW ON':'GLOW';
+ if(glow){play('waterswirl',.9);buzz(30)}else{buzz(10)}
+});
+$('#bSheathe').addEventListener('click',doSheathe);
+/* aegis */
+$('#aegSvg').addEventListener('click',function(){
+ aegOpen=!aegOpen;buzz(aegOpen?35:20);
+ $('#sec-aeg').classList.toggle('aeg-open',aegOpen);
+ play(aegOpen?'shield_open':'shield_close',.95);
+ hint();
+});
+/* spear */
+$('#sprSvg').addEventListener('click',function(){
+ sprOpen=!sprOpen;buzz(sprOpen?35:20);
+ $('#sec-spr').classList.toggle('spr-open',sprOpen);
+ if(sprOpen){play('spear_out',.95);setTimeout(function(){stopLoop('spark_loop');play('spark_loop',.5,1,true)},420)}
+ else{play('spear_in',.9);stopLoop('spark_loop')}
+ hint();
+});
+hint();
+</script>
+</body>
+</html>
